@@ -14,7 +14,7 @@
 <style>
 :root{--bg:#e6e6ea;--ink:#1d1d1f;--ink2:#515154;--ink3:#86868b;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.9);
 --line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.12);--violet:#6E56CF;--magenta:#C24BD6;--amber:#F0A23B;--amber-ink:#B4690A;
---grad:linear-gradient(90deg,#6E56CF 0%,#C24BD6 45%,#F0A23B 100%);--pos:#12B76A;--neg:#E5484D;--plus:#4B4FE0;
+--grad:linear-gradient(90deg,#6E56CF 0%,#C24BD6 45%,#F0A23B 100%);--pos:#12B76A;--neg:#E05D86;--plus:#4B4FE0;
 --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Inter Tight","Inter",system-ui,sans-serif;
 --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--math:"STIX Two Text","Times New Roman",serif;
 --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 60px -36px rgba(40,24,96,.35);color-scheme:light}
@@ -97,7 +97,7 @@ padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:border-colo
 .tab .ta{display:block;font-size:14px;line-height:1.4;margin-top:4px;color:var(--amber-ink);min-height:2.8em}
 .st{display:inline-block;margin-top:8px;font:600 12px var(--mono);letter-spacing:.02em;padding:3px 9px;border-radius:7px;border:1px solid}
 .st.pos{color:#067647;border-color:rgba(18,183,106,.5);background:rgba(18,183,106,.1)}
-.st.neg{color:#B42318;border-color:rgba(229,72,77,.5);background:rgba(229,72,77,.08)}
+.st.neg{color:#A3264F;border-color:rgba(224,93,134,.5);background:rgba(224,93,134,.08)}
 .st.mu{color:var(--ink3);border-color:var(--line2);background:rgba(0,0,0,.03)}
 .panel{margin-top:16px;padding:clamp(18px,3vw,32px)}
 .qline{font:600 clamp(18px,2.2vw,22px)/1.45 var(--sans);letter-spacing:-.01em}
@@ -118,7 +118,7 @@ background:color-mix(in srgb,var(--pc) 10%,transparent);white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;font:700 17px var(--mono);border:1.5px solid}
 .chip.pos{border-color:var(--pos);background:rgba(18,183,106,.1);color:#067647}
-.chip.neg{border-color:var(--neg);background:rgba(229,72,77,.08);color:#B42318}
+.chip.neg{border-color:var(--neg);background:rgba(224,93,134,.08);color:#A3264F}
 .chip.mu{border-color:var(--line2);background:rgba(0,0,0,.03);color:var(--ink3)}
 .res{margin-top:12px;font-size:15px;color:var(--ink2)}
 .res b{color:var(--ink)}
@@ -298,7 +298,7 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
   document.getElementById('l-right').textContent = C[D.key].a;
   document.getElementById('l-wrong').textContent = D.wrong_letter;
 
-  const PLUS = '75,79,224', MINUS = '240,162,59', POS = '18,183,106', NEG = '229,72,77';
+  const POS = '18,183,106', NEG = '224,93,134';
   const panes = [['w-right', 's-right', D.right, true], ['w-wrong', 's-wrong', D.wrong, false]].map(([wid, sid, words, good]) => {
     const box = document.getElementById(wid), spans = words.map(([w, d]) => { const s = el('span', 'wd'); s.textContent = w; s._d = d; if (d != null) s.title = `δ = ${d > 0 ? '+' : ''}${d.toFixed(2)}`; box.append(s, ' '); return s; });
     return {spans, stat: document.getElementById(sid), good};
@@ -312,7 +312,8 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
         const d = s._d;
         if (d == null) { s.style.background = 'transparent'; s.style.color = 'var(--ink3)'; return; }
         const a = Math.min(Math.abs(d) / 2.5, 1), z = Math.abs(d) < .05;
-        if (m === 'd') { s.style.background = z ? 'transparent' : `rgba(${d > 0 ? PLUS : MINUS},${(.12 + .36 * a).toFixed(3)})`; s.style.color = 'var(--ink)'; return; }
+        if (m === 'd') { s.style.color = 'var(--ink)'; s.style.background = z ? 'transparent' : d > 0 ? `rgba(110,86,207,${(.12 + .32 * a).toFixed(3)})` : 'rgba(110,86,207,.03)'; s.style.boxShadow = (!z && d < 0) ? `inset 0 0 0 ${(1.2 + 1.2 * a).toFixed(2)}px rgba(110,86,207,${(.3 + .55 * a).toFixed(3)})` : 'none'; return; }
+        s.style.boxShadow = 'none';
         const keep = !z && (good ? d > 0 : d < 0);
         s.style.background = keep ? `rgba(${good ? POS : NEG},${(.14 + .34 * a).toFixed(3)})` : (z ? 'transparent' : 'rgba(0,0,0,.04)');
         s.style.color = keep ? 'var(--ink)' : '#a1a1a6';
@@ -324,8 +325,8 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
                : `<b style="color:var(--neg)">${pct(sh.neg)} of tokens penalized</b> · ${pct(sh.pos)} left alone that the teacher alone would encourage.`;
     });
     legend.innerHTML = m === 'd'
-      ? '<span><i style="background:rgba(75,79,224,.45)"></i>likelier with <span class="m">p</span> (δ &gt; 0)</span><span><i style="background:rgba(240,162,59,.5)"></i>less likely with <span class="m">p</span> (δ &lt; 0)</span>'
-      : '<span><i style="background:rgba(18,183,106,.45)"></i>encouraged</span><span><i style="background:rgba(229,72,77,.42)"></i>penalized</span><span><i style="background:rgba(0,0,0,.08)"></i>no update</span>';
+      ? '<span><i style="background:rgba(110,86,207,.55)"></i>likelier with <span class="m">p</span> (δ &gt; 0)</span><span><i style="background:rgba(110,86,207,.05);box-shadow:inset 0 0 0 2px rgba(110,86,207,.85)"></i>less likely with <span class="m">p</span> (δ &lt; 0)</span>'
+      : '<span><i style="background:rgba(18,183,106,.45)"></i>encouraged</span><span><i style="background:rgba(224,93,134,.42)"></i>penalized</span><span><i style="background:rgba(0,0,0,.08)"></i>no update</span>';
   }
   document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => mode(b.dataset.mode)));
   mode('d');
