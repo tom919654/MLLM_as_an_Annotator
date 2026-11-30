@@ -25,6 +25,7 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .m{font-family:var(--math);font-style:italic}
 sub,sup{font-size:.68em;line-height:0}
+.nw{white-space:nowrap}
 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* hero */
 .hero{position:relative;overflow:hidden;padding-block:96px 80px;isolation:isolate}
@@ -154,6 +155,7 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
 .strip{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-block:70px 56px}section{padding-block:64px}}
 @media (max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}.authors span,.aff span{display:inline-block;margin:0 6px}}
 @media (max-width:640px){
+.split .g{display:block;width:fit-content}
 .hero{padding-block:52px 36px}
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;max-width:400px;margin:26px auto 0}
 .btn{justify-content:center;padding:12px 14px;font-size:15px}
@@ -224,7 +226,7 @@ footer{padding-block:28px 44px;font-size:13px}}
   <div class="wrap">
     <div class="head">
       <div class="kick">Overview</div>
-      <h2>Annotations, <span class="g">learned during training.</span></h2>
+      <h2 class="split">Annotations, <span class="g">learned during training.</span></h2>
       <p class="lead">On-policy self-distillation (OPSD) needs <b>privileged information</b> for its self-teacher, and on video that comes from human annotation: costly, and fixed before training. MLLM-as-an-Annotator removes it. At every training step, an MLLM annotator writes a question, a pseudo-answer and privileged information for each raw video, and the student and the annotator form a closed loop.</p>
     </div>
     <div class="roles">
@@ -248,7 +250,7 @@ footer{padding-block:28px 44px;font-size:13px}}
       <div class="idea card" style="--ic:var(--violet)"><div class="n">01 · VERIFY</div><h3>Teacher-Answer gate</h3>
         <p>The annotator can be wrong. An annotation is retained only if the frozen self-teacher, given its privileged information, reproduces the pseudo-answer in all <span class="m">N</span> = 4 of its answers.</p>
         <div class="eqb"><span class="m">g</span>(<span class="m">q</span>, <span class="m">a</span>, <span class="m">p</span>) = ∏<sub><span class="m">n</span></sub> 𝟙[ans(<span class="m">õ<sub>n</sub></span>) = <span class="m">a</span>]</div></div>
-      <div class="idea card" style="--ic:var(--magenta)"><div class="n">02 · DISTILL</div><h3>Direction from the pseudo-answer</h3>
+      <div class="idea card" style="--ic:var(--magenta)"><div class="n">02 · DISTILL</div><h3>Direction from the <span class="nw">pseudo-answer</span></h3>
         <p>Each of the student's <span class="m">G</span> = 8 rollouts is encouraged if it matches the pseudo-answer and penalized otherwise. The self-teacher sets only the magnitude of each token, which is updated only when the two agree.</p>
         <div class="eqb"><span class="m">ρ<sub>i,t</sub></span> = <span class="m">s<sub>i</sub></span> [<span class="m">s<sub>i</sub> δ<sub>i,t</sub></span>]<sub>+</sub></div></div>
       <div class="idea card" style="--ic:var(--amber-ink)"><div class="n">03 · ADAPT</div><h3>Online annotator</h3>
@@ -264,7 +266,7 @@ footer{padding-block:28px 44px;font-size:13px}}
   <div class="wrap">
     <div class="head">
       <div class="kick">Inside one training step</div>
-      <h2>Four annotations. <span class="g">One raw video.</span></h2>
+      <h2 class="split">Four annotations. <span class="g">One raw video.</span></h2>
       <p class="lead">A real step from training Qwen3-VL-4B: the annotator wrote these four candidates for a video it had never seen labeled. Pick one to follow it through the gate, the student and the reward.</p>
     </div>
     <div class="strip" id="strip"></div>
@@ -278,7 +280,7 @@ footer{padding-block:28px 44px;font-size:13px}}
   <div class="wrap">
     <div class="head">
       <div class="kick">Token level</div>
-      <h2>Direction from the answer. <span class="g">Magnitude from the teacher.</span></h2>
+      <h2 class="split">Direction from the answer. <span class="g">Magnitude from the teacher.</span></h2>
       <p class="lead">Two answers to the same question, <b>“What does the man in the pink shirt do after standing up?”</b>, whose pseudo-answer is D. The self-teacher, reading <span class="m">p</span>, scores every token by how much likelier it becomes with the evidence. On its own that score would also push up parts of the wrong answer and push down parts of the right one; the joint condition keeps only the tokens that agree with the answer's direction.</p>
     </div>
     <div class="center"><div class="toggle" role="group" aria-label="Token view"><button type="button" data-mode="d" aria-pressed="true">Teacher score δ</button><button type="button" data-mode="r" aria-pressed="false">Joint condition ρ</button></div></div>
