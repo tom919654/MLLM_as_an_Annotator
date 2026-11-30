@@ -14,7 +14,7 @@
 <style>
 :root{--bg:#e6e6ea;--ink:#1d1d1f;--ink2:#515154;--ink3:#86868b;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.9);
 --line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.12);--violet:#6E56CF;--magenta:#C24BD6;--amber:#F0A23B;--amber-ink:#B4690A;
---grad:linear-gradient(90deg,#6E56CF 0%,#C24BD6 45%,#F0A23B 100%);--pos:#0B8F7A;--neg:#D9481F;--plus:#4B4FE0;
+--grad:linear-gradient(90deg,#6E56CF 0%,#C24BD6 45%,#F0A23B 100%);--pos:#12B76A;--neg:#E5484D;--plus:#4B4FE0;
 --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Inter Tight","Inter",system-ui,sans-serif;
 --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--math:"STIX Two Text","Times New Roman",serif;
 --shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 60px -36px rgba(40,24,96,.35);color-scheme:light}
@@ -96,8 +96,8 @@ padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:border-colo
 .tab .tq{display:block;font-size:15px;line-height:1.4;margin-top:4px}
 .tab .ta{display:block;font-size:14px;line-height:1.4;margin-top:4px;color:var(--amber-ink);min-height:2.8em}
 .st{display:inline-block;margin-top:8px;font:600 12px var(--mono);letter-spacing:.02em;padding:3px 9px;border-radius:7px;border:1px solid}
-.st.pos{color:#07604f;border-color:rgba(11,143,122,.5);background:rgba(11,143,122,.1)}
-.st.neg{color:#a3330f;border-color:rgba(217,72,31,.5);background:rgba(217,72,31,.08)}
+.st.pos{color:#067647;border-color:rgba(18,183,106,.5);background:rgba(18,183,106,.1)}
+.st.neg{color:#B42318;border-color:rgba(229,72,77,.5);background:rgba(229,72,77,.08)}
 .st.mu{color:var(--ink3);border-color:var(--line2);background:rgba(0,0,0,.03)}
 .panel{margin-top:16px;padding:clamp(18px,3vw,32px)}
 .qline{font:600 clamp(18px,2.2vw,22px)/1.45 var(--sans);letter-spacing:-.01em}
@@ -117,8 +117,8 @@ background:color-mix(in srgb,var(--pc) 10%,transparent);white-space:nowrap}
 .stepb h4 .who{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--wc)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;font:700 17px var(--mono);border:1.5px solid}
-.chip.pos{border-color:var(--pos);background:rgba(11,143,122,.1);color:#07604f}
-.chip.neg{border-color:var(--neg);background:rgba(217,72,31,.08);color:#a3330f}
+.chip.pos{border-color:var(--pos);background:rgba(18,183,106,.1);color:#067647}
+.chip.neg{border-color:var(--neg);background:rgba(229,72,77,.08);color:#B42318}
 .chip.mu{border-color:var(--line2);background:rgba(0,0,0,.03);color:var(--ink3)}
 .res{margin-top:12px;font-size:15px;color:var(--ink2)}
 .res b{color:var(--ink)}
@@ -298,7 +298,7 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
   document.getElementById('l-right').textContent = C[D.key].a;
   document.getElementById('l-wrong').textContent = D.wrong_letter;
 
-  const PLUS = '75,79,224', MINUS = '240,162,59', POS = '11,143,122', NEG = '217,72,31';
+  const PLUS = '75,79,224', MINUS = '240,162,59', POS = '18,183,106', NEG = '229,72,77';
   const panes = [['w-right', 's-right', D.right, true], ['w-wrong', 's-wrong', D.wrong, false]].map(([wid, sid, words, good]) => {
     const box = document.getElementById(wid), spans = words.map(([w, d]) => { const s = el('span', 'wd'); s.textContent = w; s._d = d; if (d != null) s.title = `δ = ${d > 0 ? '+' : ''}${d.toFixed(2)}`; box.append(s, ' '); return s; });
     return {spans, stat: document.getElementById(sid), good};
@@ -325,7 +325,7 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
     });
     legend.innerHTML = m === 'd'
       ? '<span><i style="background:rgba(75,79,224,.45)"></i>likelier with <span class="m">p</span> (δ &gt; 0)</span><span><i style="background:rgba(240,162,59,.5)"></i>less likely with <span class="m">p</span> (δ &lt; 0)</span>'
-      : '<span><i style="background:rgba(11,143,122,.45)"></i>encouraged</span><span><i style="background:rgba(217,72,31,.42)"></i>penalized</span><span><i style="background:rgba(0,0,0,.08)"></i>no update</span>';
+      : '<span><i style="background:rgba(18,183,106,.45)"></i>encouraged</span><span><i style="background:rgba(229,72,77,.42)"></i>penalized</span><span><i style="background:rgba(0,0,0,.08)"></i>no update</span>';
   }
   document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => mode(b.dataset.mode)));
   mode('d');
