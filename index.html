@@ -152,6 +152,52 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
 @media (max-width:860px){.roles,.ideas{grid-template-columns:minmax(0,1fr)}.steps,.toks{grid-template-columns:minmax(0,1fr)}
 .strip{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-block:70px 56px}section{padding-block:64px}}
 @media (max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}.authors span,.aff span{display:inline-block;margin:0 6px}}
+@media (max-width:640px){
+.hero{padding-block:52px 36px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;max-width:400px;margin:26px auto 0}
+.btn{justify-content:center;padding:12px 14px;font-size:15px}
+.btn.off{position:relative}
+.btn.off small{position:absolute;top:-9px;right:12px;padding:1px 8px;border-radius:999px;background:var(--bg);border:1px dashed var(--line2);font-size:10.5px;line-height:1.5}
+.video{margin-top:30px;border-radius:16px}
+.vcap{font-size:13px;margin-top:12px}
+section{padding-block:44px}
+.head{text-align:left}
+.kick{font-size:12px;margin-bottom:8px}
+.lead{margin-top:14px;font-size:17px;line-height:1.62;text-align:left}
+.roles,.ideas{margin-top:26px;gap:12px}
+.role{padding:20px 20px 18px}
+.idea{padding:22px 20px}
+.idea .eqb{font-size:18px}
+.figure{display:block;margin-top:20px;border-radius:18px;padding:12px;text-decoration:none}
+.figure img{min-width:0}
+.figure::after{content:"Tap to enlarge";display:block;margin-top:8px;text-align:center;font:500 12px var(--mono);color:var(--ink3)}
+.figcap{font-size:14.5px}
+.strip{margin-top:26px;gap:4px;border-radius:14px}
+.stripcap{font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:0;margin-top:20px}
+.tab{padding:12px 13px;border-radius:14px}
+.tab .tq{display:none}
+.tab .ta{font-size:14px;min-height:0;margin-top:6px}
+.tab .st{font:600 11.5px var(--sans);letter-spacing:0;white-space:nowrap;padding:2px 8px}
+.panel{padding:20px 18px}
+.qline{font-size:18px}
+.opt{line-height:1.45}
+.plabel{flex-wrap:wrap;row-gap:8px;font-size:16px}
+.stepb{padding:14px 15px}
+.chips{gap:5px}
+.chip{width:30px;height:30px;font-size:15px;border-radius:9px}
+.kv{flex-direction:column;gap:8px}
+.toggle{display:flex;width:100%;margin-top:26px}
+.toggle button{flex:1;padding:9px 8px;font-size:14px}
+.tokp{padding:18px}
+.tokp h4{font-size:15px}
+.tokp h4 .sgn{font-size:14px}
+.words{font-size:16px;line-height:1.95}
+.legend{justify-content:flex-start}
+.note{text-align:left}
+.bib{margin-top:24px}
+.bib pre{padding:56px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}
+footer{padding-block:28px 44px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -167,7 +213,7 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
       <a class="btn" href="https://huggingface.co/tom919/MLLM-as-an-Annotator-Qwen3-VL-4B"><span aria-hidden="true">🤗</span>Model</a>
       <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>BibTeX</a>
     </div>
-    <div class="video"><video src="static/video/mllm_as_an_annotator.mp4?v=202611301711" poster="static/images/poster.jpg?v=202611301711" controls autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="video"><video src="static/video/mllm_as_an_annotator.mp4?v=202611301755" poster="static/images/poster.jpg?v=202611301755" controls autoplay muted loop playsinline preload="metadata"></video></div>
     <p class="vcap">The method in two minutes, on a real example from training.</p>
   </div>
 </header>
@@ -208,7 +254,7 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
         <p>The same rollouts reward the annotator with the learnability of its question, so it keeps asking what the current student answers correctly only some of the time.</p>
         <div class="eqb">ℓ = 4 <span class="m">r̄</span> (1 − <span class="m">r̄</span>)</div></div>
     </div>
-    <div class="figure"><img src="static/images/overview.png" alt="Overview of MLLM-as-an-Annotator: the annotator writes a question, privileged information and a pseudo-answer; the Teacher-Answer gate retains annotations the self-teacher reproduces; the student's rollouts get a direction from the pseudo-answer and token magnitudes from the self-teacher; the learnability reward trains the annotator." loading="lazy" width="2042" height="909"></div>
+    <a class="figure" href="static/images/overview.png" target="_blank" rel="noopener"><img src="static/images/overview.png" alt="Overview of MLLM-as-an-Annotator: the annotator writes a question, privileged information and a pseudo-answer; the Teacher-Answer gate retains annotations the self-teacher reproduces; the student's rollouts get a direction from the pseudo-answer and token magnitudes from the self-teacher; the learnability reward trains the annotator." loading="lazy" width="2042" height="909"></a>
     <p class="figcap"><b>Overview.</b> For each unlabeled video <span class="m">v</span>, the MLLM annotator <span class="m">π<sub>φ</sub></span> generates a question <span class="m">q<sup>φ</sup></span>, a pseudo-answer <span class="m">a<sup>φ</sup></span>, and privileged information <span class="m">p<sup>φ</sup></span>. The gate retains an annotation only if the self-teacher reproduces <span class="m">a<sup>φ</sup></span>. The student samples <span class="m">G</span> rollouts from the video and the question alone. The pseudo-answer sets the direction <span class="m">s<sub>i</sub></span> of each rollout, and the self-teacher sets the magnitude <span class="m">δ<sub>i,t</sub></span> of each token. The same rollouts give the learnability reward ℓ that trains the MLLM annotator online.</p>
   </div>
 </section>
@@ -264,7 +310,7 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
 </main>
 <footer><div class="wrap">MLLM-as-an-Annotator · KAIST AI · KyungHee University</div></footer>
 
-<script src="static/js/example.js?v=202611301711"></script>
+<script src="static/js/example.js?v=202611301755"></script>
 <script>
 (function () {
   const D = window.DATA, C = D.cands, L = 'ABCD';
@@ -282,10 +328,10 @@ footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:cente
     let h = `<div class="qline">${esc(c.q)}</div><div class="opts">${c.options.map((o, i) => `<div class="opt${L[i] === c.a ? ' hl' : ''}"><b>${L[i]}</b><span>${esc(o)}</span></div>`).join('')}</div>`;
     h += `<div class="plabel"><span class="pill" style="--pc:var(--amber-ink)"><i>a</i> pseudo-answer</span><span>${c.a}</span></div>`;
     h += `<div class="plabel"><span class="pill" style="--pc:var(--violet)"><i>p</i> privileged information</span><span>${esc(c.p)}</span></div>`;
-    h += `<div class="steps"><div class="stepb"><h4><span class="who" style="--wc:var(--violet)">Self-teacher</span> reads <span class="m">v</span>, <span class="m">q</span>, <span class="m">p</span> · 4 answers</h4><div class="chips">${c.gate.map(g => chip(g, g === c.a)).join('')}</div>`;
+    h += `<div class="steps"><div class="stepb"><h4><span class="who" style="--wc:var(--violet)">Self-teacher</span><span>reads <span class="m">v</span>, <span class="m">q</span>, <span class="m">p</span> · 4 answers</span></h4><div class="chips">${c.gate.map(g => chip(g, g === c.a)).join('')}</div>`;
     h += `<div class="res">${c.ok ? '<b style="color:var(--pos)">Retained</b>: every answer reproduces the pseudo-answer.' : '<b style="color:var(--neg)">Rejected</b>: the teacher does not reproduce the pseudo-answer, so the student never sees this question.'}</div></div>`;
     if (c.ok) {
-      h += `<div class="stepb"><h4><span class="who" style="--wc:var(--magenta)">Student</span> sees only <span class="m">v</span>, <span class="m">q</span> · 8 answers</h4><div class="chips">${c.student.map(g => chip(g, g === c.a, flat)).join('')}</div>`;
+      h += `<div class="stepb"><h4><span class="who" style="--wc:var(--magenta)">Student</span><span>sees only <span class="m">v</span>, <span class="m">q</span> · 8 answers</span></h4><div class="chips">${c.student.map(g => chip(g, g === c.a, flat)).join('')}</div>`;
       h += `<div class="res"><span class="m">r̄</span> = <b>${hits}/8</b> · ${flat ? (c.rbar === 1 ? 'all answers match, so no rollout gets a direction.' : 'no answer matches, so no rollout gets a direction.') : 'matching answers are encouraged, the others penalized.'}</div></div>`;
     } else {
       h += `<div class="stepb" style="display:grid;place-items:center;color:var(--ink3);text-align:center"><div>Not shown to the student.</div></div>`;
