@@ -12,11 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05070d;--bg2:#0a0f1c;--panel:#0d1324;--panel2:#111a30;--ink:#eef2ff;--ink2:#b9c3dd;--mute:#7b86a3;
---line:rgba(150,165,215,.14);--line2:rgba(150,165,215,.26);--amber:#ffb547;--violet:#a78bfa;--cyan:#38d9f5;
---pos:#34d399;--neg:#fb7185;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
---disp:"Inter Tight","Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
---math:"STIX Two Text","Times New Roman",serif;color-scheme:dark}
+:root{--bg:#e6e6ea;--ink:#1d1d1f;--ink2:#515154;--ink3:#86868b;--glass:rgba(255,255,255,.66);--glass2:rgba(255,255,255,.9);
+--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.12);--violet:#6E56CF;--magenta:#C24BD6;--amber:#F0A23B;--amber-ink:#B4690A;
+--grad:linear-gradient(90deg,#6E56CF 0%,#C24BD6 45%,#F0A23B 100%);--pos:#0B8F7A;--neg:#D9481F;--plus:#4B4FE0;
+--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Inter Tight","Inter",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--math:"STIX Two Text","Times New Roman",serif;
+--shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 60px -36px rgba(40,24,96,.35);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
@@ -24,141 +25,135 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .m{font-family:var(--math);font-style:italic}
 sub,sup{font-size:.68em;line-height:0}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* hero */
-.hero{position:relative;overflow:hidden;padding-block:88px 72px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:-40px;z-index:-2;
-background:radial-gradient(900px 600px at 12% 0%,rgba(255,170,70,.13),transparent 60%),
-radial-gradient(1000px 700px at 95% 20%,rgba(124,92,255,.18),transparent 60%),
-radial-gradient(900px 600px at 50% 110%,rgba(56,217,245,.1),transparent 60%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),
-linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;
--webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 10%,transparent 75%)}
-.eyebrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.tag{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:6px 12px;border:1px solid var(--line2);
-border-radius:999px;background:rgba(255,255,255,.03)}
-h1{margin:0;text-align:center;font:800 clamp(38px,6.4vw,84px)/1.04 var(--disp);letter-spacing:-.03em}
+.hero{position:relative;overflow:hidden;padding-block:96px 80px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-80px;z-index:-1;
+background:radial-gradient(640px 420px at 18% 22%,rgba(110,86,207,.20),transparent 70%),
+radial-gradient(560px 420px at 84% 14%,rgba(194,75,214,.15),transparent 70%),
+radial-gradient(700px 460px at 62% 58%,rgba(240,162,59,.13),transparent 70%),
+radial-gradient(520px 380px at 30% 80%,rgba(75,79,224,.10),transparent 70%);
+-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
+h1{margin:0;text-align:center;font:800 clamp(38px,6.6vw,88px)/1.04 var(--disp);letter-spacing:-.04em}
 h1 span{white-space:nowrap}
-h1 .an{color:var(--amber);text-shadow:0 0 50px rgba(255,181,71,.35)}
-.sub{margin:18px auto 0;text-align:center;font:500 clamp(19px,2.6vw,30px)/1.3 var(--disp);color:var(--ink2);text-wrap:balance;max-width:24em}
-.authors{margin-top:34px;text-align:center;font:500 19px/1.6 var(--sans)}
+.sub{margin:18px auto 0;text-align:center;font:600 clamp(19px,2.4vw,27px)/1.3 var(--disp);letter-spacing:-.015em;color:var(--ink);text-wrap:balance;max-width:26em}
+.authors{margin-top:26px;text-align:center;font:500 18px/1.7 var(--sans)}
 .authors span{white-space:nowrap;margin:0 10px}
-.aff{margin-top:6px;text-align:center;color:var(--ink2);font-size:16px}
-.aff span{white-space:nowrap;margin:0 10px}
-.aff .eq{color:var(--mute)}
+.authors sup,.aff sup{color:var(--violet);font-weight:600}
+.aff{margin-top:4px;text-align:center;color:var(--ink2);font-size:15px}
+.aff span{white-space:nowrap;margin:0 9px}
+.aff .eq{color:var(--ink3)}
 .links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;font:600 16px var(--sans);text-decoration:none;
-color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line2);transition:border-color .2s,background .2s,box-shadow .2s}
-.btn:hover{border-color:rgba(255,181,71,.7);background:rgba(255,181,71,.08);box-shadow:0 0 30px -8px rgba(255,181,71,.6)}
-.btn svg{width:19px;height:19px;flex:none}
-.btn.off{color:var(--mute);cursor:default;border-style:dashed}
-.btn.off:hover{border-color:var(--line2);background:rgba(255,255,255,.05);box-shadow:none}
-.btn small{font:500 12px var(--mono);color:var(--mute);letter-spacing:.04em}
-.video{margin:48px auto 0;max-width:1080px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#000;
-box-shadow:0 40px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5),0 0 80px -30px rgba(124,92,255,.45)}
-.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
-.vcap{text-align:center;color:var(--mute);font-size:14px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 21px;border-radius:999px;font:600 16px var(--sans);text-decoration:none;
+color:#fff;background:var(--ink);box-shadow:0 10px 24px -12px rgba(0,0,0,.55);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.off{color:var(--ink3);background:var(--glass);box-shadow:none;border:1px dashed var(--line2);cursor:default}
+.btn.off:hover{transform:none}
+.btn small{font:500 12px var(--mono);color:var(--ink3);letter-spacing:.02em}
+.video{margin:52px auto 0;max-width:1080px;border-radius:22px;overflow:hidden;background:#0A0823;
+box-shadow:0 0 0 1px rgba(0,0,0,.06),0 50px 110px -46px rgba(40,24,110,.6)}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0A0823}
+.vcap{text-align:center;color:var(--ink3);font-size:14px;margin-top:16px}
 /* sections */
-section{padding-block:72px}
-section+section{border-top:1px solid var(--line)}
-.kick{font:600 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--kc,var(--ink2));margin-bottom:10px}
-h2{margin:0 0 18px;font:700 clamp(28px,3.6vw,40px)/1.15 var(--disp);letter-spacing:-.02em;text-wrap:balance}
-.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.6;color:var(--ink);max-width:46em;text-wrap:pretty}
-.lead b{color:var(--violet);font-weight:600}
-p.text{max-width:46em;color:var(--ink2);text-wrap:pretty}
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
-.role{padding:20px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);position:relative;overflow:hidden;min-width:0}
-.role::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--rc)}
-.role h3{margin:0;display:flex;align-items:center;gap:10px;font:600 20px var(--disp)}
-.role h3 i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--rc);
-background:color-mix(in srgb,var(--rc) 16%,transparent)}
+section{padding-block:88px}
+.head{text-align:center;max-width:900px;margin:0 auto}
+.kick{font:600 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+h2{margin:0;font:800 clamp(30px,4.4vw,52px)/1.1 var(--disp);letter-spacing:-.035em;text-wrap:balance}
+.lead{margin:22px auto 0;font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ink2);max-width:44em;text-align:center;text-wrap:pretty}
+.lead b{color:var(--ink);font-weight:600}
+.card{background:var(--glass);border:1px solid rgba(255,255,255,.75);border-radius:22px;box-shadow:var(--shadow);
+-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.role{padding:24px 24px 22px;min-width:0}
+.role h3{margin:0;display:flex;align-items:center;gap:11px;font:700 20px var(--disp);letter-spacing:-.015em}
+.role h3 i{font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--rc);
+background:color-mix(in srgb,var(--rc) 14%,transparent)}
 .role h3 i svg{width:20px;height:20px}
-.role p{margin:10px 0 0;color:var(--ink2);font-size:16px;line-height:1.6}
-.role .sm{font:500 13px var(--mono);color:var(--mute);margin-top:12px;letter-spacing:.02em}
-.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.idea{padding:24px;border-radius:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);min-width:0;
-display:flex;flex-direction:column}
-.idea .n{font:600 13px var(--mono);letter-spacing:.12em;color:var(--ic)}
-.idea h3{margin:8px 0 10px;font:650 22px/1.25 var(--disp)}
+.role p{margin:12px 0 0;color:var(--ink2);font-size:16px;line-height:1.62}
+.role .sm{font:500 12.5px var(--mono);color:var(--rc);margin-top:14px;letter-spacing:.01em}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.idea{padding:26px;min-width:0;display:flex;flex-direction:column}
+.idea .n{font:600 13px var(--mono);letter-spacing:.14em;color:var(--ic)}
+.idea h3{margin:8px 0 10px;font:700 22px/1.25 var(--disp);letter-spacing:-.02em}
 .idea p{margin:0;color:var(--ink2);font-size:16px;line-height:1.62;flex:1}
-.idea .eqb{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line);
+.idea .eqb{margin-top:18px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid var(--line);
 font:400 20px/1.3 var(--math);color:var(--ink);overflow-x:auto;white-space:nowrap}
-.figure{margin-top:30px;border-radius:18px;background:#fff;padding:clamp(10px,2vw,22px);border:1px solid var(--line2);overflow-x:auto}
+.figure{margin-top:28px;border-radius:22px;background:#fff;padding:clamp(10px,2vw,24px);box-shadow:var(--shadow);overflow-x:auto}
 .figure img{display:block;width:100%;min-width:640px;height:auto}
-.figcap{margin-top:14px;color:var(--ink2);font-size:15px;max-width:60em}
+.figcap{margin:16px auto 0;color:var(--ink2);font-size:15px;max-width:62em}
 .figcap b{color:var(--ink)}
 /* walkthrough */
-.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:28px;border-radius:14px;overflow:hidden}
-.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.stripcap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font:500 13px var(--mono);margin-top:10px}
-.tabs{display:flex;gap:10px;margin-top:26px;overflow-x:auto;padding-bottom:4px}
-.tab{flex:1 0 210px;text-align:left;font:inherit;color:var(--ink2);background:var(--panel);border:1px solid var(--line2);border-radius:14px;
-padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
-.tab:hover{border-color:rgba(185,195,221,.5)}
-.tab[aria-selected="true"]{border-color:var(--amber);background:rgba(255,181,71,.07);color:var(--ink)}
-.tab .tn{font:600 13px var(--mono);color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:44px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.stripcap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--ink3);font:500 13px var(--mono);margin-top:10px}
+.tabs{display:flex;gap:10px;margin-top:26px;overflow-x:auto;padding:2px 2px 6px}
+.tab{flex:1 0 210px;text-align:left;font:inherit;color:var(--ink2);background:var(--glass);border:1px solid rgba(255,255,255,.75);border-radius:16px;
+padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:border-color .2s,background .2s}
+.tab:hover{background:var(--glass2)}
+.tab[aria-selected="true"]{background:#fff;border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),var(--shadow);color:var(--ink)}
+.tab .tn{font:600 13px var(--mono);color:var(--ink3)}
 .tab .tq{display:block;font-size:15px;line-height:1.4;margin-top:4px}
-.tab .ta{display:block;font-size:14px;line-height:1.4;margin-top:4px;color:var(--amber);min-height:2.8em}
-.st{display:inline-block;margin-top:8px;font:600 12px var(--mono);letter-spacing:.04em;padding:3px 9px;border-radius:7px;border:1px solid}
-.st.pos{color:#d1fae5;border-color:var(--pos);background:rgba(52,211,153,.12)}
-.st.neg{color:#ffe4e6;border-color:var(--neg);background:rgba(251,113,133,.12)}
-.st.mu{color:#a5adc3;border-color:rgba(120,130,160,.45);background:rgba(120,130,160,.1)}
-.card{margin-top:16px;padding:clamp(18px,3vw,30px);border-radius:18px;background:var(--panel);border:1px solid var(--line2)}
-.qline{font:500 clamp(18px,2.2vw,22px)/1.45 var(--sans)}
+.tab .ta{display:block;font-size:14px;line-height:1.4;margin-top:4px;color:var(--amber-ink);min-height:2.8em}
+.st{display:inline-block;margin-top:8px;font:600 12px var(--mono);letter-spacing:.02em;padding:3px 9px;border-radius:7px;border:1px solid}
+.st.pos{color:#07604f;border-color:rgba(11,143,122,.5);background:rgba(11,143,122,.1)}
+.st.neg{color:#a3330f;border-color:rgba(217,72,31,.5);background:rgba(217,72,31,.08)}
+.st.mu{color:var(--ink3);border-color:var(--line2);background:rgba(0,0,0,.03)}
+.panel{margin-top:16px;padding:clamp(18px,3vw,32px)}
+.qline{font:600 clamp(18px,2.2vw,22px)/1.45 var(--sans);letter-spacing:-.01em}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:14px}
-.opt{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;border:1px solid transparent;color:var(--ink2);min-width:0}
-.opt b{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;font:700 15px var(--mono);
-background:rgba(255,255,255,.07);color:var(--ink)}
-.opt.hl{border-color:var(--amber);background:rgba(255,181,71,.08);color:var(--ink)}
-.opt.hl b{background:var(--amber);color:#1a1205}
-.plabel{display:flex;gap:12px;align-items:baseline;margin-top:16px;color:#ddd6fe}
-.pill{flex:none;font:600 14px var(--sans);padding:3px 10px;border-radius:8px;border:1px solid var(--pc);color:var(--pc);
-background:color-mix(in srgb,var(--pc) 12%,transparent);white-space:nowrap}
+.opt{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;border:1px solid transparent;color:var(--ink2);min-width:0}
+.opt b{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;font:700 15px var(--mono);
+background:rgba(0,0,0,.05);color:var(--ink)}
+.opt.hl{border-color:rgba(240,162,59,.7);background:rgba(240,162,59,.12);color:var(--ink)}
+.opt.hl b{background:var(--amber);color:#fff}
+.plabel{display:flex;gap:12px;align-items:baseline;margin-top:16px;color:var(--ink)}
+.pill{flex:none;font:600 14px var(--sans);padding:3px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--pc) 45%,transparent);color:var(--pc);
+background:color-mix(in srgb,var(--pc) 10%,transparent);white-space:nowrap}
 .pill i{font:italic 600 17px var(--math);margin-right:3px}
 .steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
-.stepb{padding:16px 18px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);min-width:0}
+.stepb{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--line);min-width:0}
 .stepb h4{margin:0 0 10px;font:600 15px var(--sans);color:var(--ink2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.stepb h4 .who{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wc)}
+.stepb h4 .who{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--wc)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;font:700 17px var(--mono);border:1.5px solid}
-.chip.pos{border-color:var(--pos);background:rgba(52,211,153,.14);color:#d1fae5}
-.chip.neg{border-color:var(--neg);background:rgba(251,113,133,.14);color:#ffe4e6}
-.chip.mu{border-color:rgba(120,130,160,.4);background:rgba(120,130,160,.08);color:#8a93ab}
+.chip{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;font:700 17px var(--mono);border:1.5px solid}
+.chip.pos{border-color:var(--pos);background:rgba(11,143,122,.1);color:#07604f}
+.chip.neg{border-color:var(--neg);background:rgba(217,72,31,.08);color:#a3330f}
+.chip.mu{border-color:var(--line2);background:rgba(0,0,0,.03);color:var(--ink3)}
 .res{margin-top:12px;font-size:15px;color:var(--ink2)}
 .res b{color:var(--ink)}
 .res .m{font-size:1.1em}
 .kv{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
 .kv b{font:700 16px var(--mono);color:var(--ink)}
 /* tokens */
-.toggle{display:inline-flex;margin-top:24px;border:1px solid var(--line2);border-radius:999px;padding:4px;background:var(--panel)}
-.toggle button{font:600 15px var(--sans);color:var(--ink2);background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
-.toggle button[aria-pressed="true"]{background:rgba(167,139,250,.18);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(167,139,250,.6)}
-.toks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
-.tokp{padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);min-width:0}
+.center{text-align:center}
+.toggle{display:inline-flex;margin-top:36px;border-radius:999px;padding:5px;background:var(--glass);border:1px solid rgba(255,255,255,.75);box-shadow:var(--shadow)}
+.toggle button{font:600 15px var(--sans);color:var(--ink2);background:none;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.toks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.tokp{padding:20px 22px;min-width:0}
 .tokp h4{margin:0 0 10px;display:flex;align-items:center;gap:10px;font:600 16px var(--sans);flex-wrap:wrap}
 .tokp h4 .sgn{margin-left:auto;font:600 15px var(--mono)}
 .words{font-size:17px;line-height:2.05}
 .wd{padding:2px 3px;border-radius:5px;transition:background .35s,color .35s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .tstat{margin-top:12px;font-size:14px;color:var(--ink2);min-height:1.5em}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--ink2)}
-.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-1px}
-.note{margin-top:10px;font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--ink2)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.note{margin:10px auto 0;font-size:13px;color:var(--ink3);text-align:center;max-width:60em}
 /* bibtex */
-.bib{position:relative;margin-top:22px}
-.bib pre{margin:0;padding:22px 24px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);overflow-x:auto;
-font:400 14px/1.65 var(--mono);color:var(--ink2)}
-.copy{position:absolute;top:12px;right:12px;font:600 13px var(--sans);color:var(--ink);background:rgba(255,255,255,.07);
-border:1px solid var(--line2);border-radius:9px;padding:6px 12px;cursor:pointer}
-footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
+.bib{position:relative;margin:36px auto 0;max-width:900px}
+.bib pre{margin:0;padding:24px 26px;overflow-x:auto;font:400 14px/1.65 var(--mono);color:var(--ink2)}
+.copy{position:absolute;top:14px;right:14px;font:600 13px var(--sans);color:#fff;background:var(--ink);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+footer{padding-block:40px 60px;color:var(--ink3);font-size:14px;text-align:center}
 @media (max-width:860px){.roles,.ideas{grid-template-columns:minmax(0,1fr)}.steps,.toks{grid-template-columns:minmax(0,1fr)}
-.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-block:64px 52px}section{padding-block:56px}}
+.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-block:70px 56px}section{padding-block:64px}}
 @media (max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}.authors span,.aff span{display:inline-block;margin:0 6px}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow"><span class="tag">Video MLLM post-training</span><span class="tag">No human annotation</span></div>
-    <h1><span>MLLM-as-an-</span><wbr><span class="an">Annotator</span></h1>
+    <h1><span>MLLM-as-an-</span><wbr><span class="g">Annotator</span></h1>
     <p class="sub">Online Video Annotation for On-Policy Self Distillation</p>
     <div class="authors"><span>Jiwook Kim<sup>1†</sup></span><span>Jinwoo Lee<sup>1†</sup></span><span>Byunghyun Jeon<sup>2</sup></span><span>Hyunjung Shim<sup>1</sup></span></div>
     <div class="aff"><span><sup>1</sup>KAIST AI</span><span><sup>2</sup>KyungHee University</span><span class="eq"><sup>†</sup>Equal contribution</span></div>
@@ -176,15 +171,17 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
 <main>
 <section id="overview">
   <div class="wrap">
-    <div class="kick">Overview</div>
-    <h2>Annotations for video post-training, learned during training</h2>
-    <p class="lead">On-policy self-distillation (OPSD) needs <b>privileged information</b> for its self-teacher, and on video that comes from human annotation: costly, and fixed before training. MLLM-as-an-Annotator removes it. At every training step, an MLLM annotator writes a question, a pseudo-answer and privileged information for each raw video, and the student and the annotator form a closed loop.</p>
+    <div class="head">
+      <div class="kick">Overview</div>
+      <h2>Annotations, <span class="g">learned during training.</span></h2>
+      <p class="lead">On-policy self-distillation (OPSD) needs <b>privileged information</b> for its self-teacher, and on video that comes from human annotation: costly, and fixed before training. MLLM-as-an-Annotator removes it. At every training step, an MLLM annotator writes a question, a pseudo-answer and privileged information for each raw video, and the student and the annotator form a closed loop.</p>
+    </div>
     <div class="roles">
-      <div class="role" style="--rc:var(--amber)"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i>MLLM annotator</h3>
+      <div class="role card" style="--rc:var(--amber-ink)"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></i>MLLM annotator</h3>
         <p>Watches a raw video and writes a question <span class="m">q</span>, a pseudo-answer <span class="m">a</span> and privileged information <span class="m">p</span> that describes the visual evidence.</p><div class="sm">base model + LoRA · trained online with GRPO</div></div>
-      <div class="role" style="--rc:var(--violet)"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i>Self-teacher</h3>
+      <div class="role card" style="--rc:var(--violet)"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i>Self-teacher</h3>
         <p>Reads <span class="m">p</span> as well as the video and the question. It checks each annotation and scores every token the student writes.</p><div class="sm">frozen copy of the initial model</div></div>
-      <div class="role" style="--rc:var(--cyan)"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2Z"/><path d="M19 17.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></i>Student</h3>
+      <div class="role card" style="--rc:var(--magenta)"><h3><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2Z"/><path d="M19 17.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></i>Student</h3>
         <p>Answers from the video and the question alone, and learns on its own answers from the self-teacher's token-level signal.</p><div class="sm">the model being trained</div></div>
     </div>
   </div>
@@ -192,16 +189,18 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
 
 <section id="method">
   <div class="wrap">
-    <div class="kick">Method</div>
-    <h2>Three ideas close the loop</h2>
+    <div class="head">
+      <div class="kick">Method</div>
+      <h2>Verify. Distill. <span class="g">Adapt.</span></h2>
+    </div>
     <div class="ideas">
-      <div class="idea" style="--ic:var(--violet)"><div class="n">01 · VERIFY</div><h3>Teacher-Answer gate</h3>
+      <div class="idea card" style="--ic:var(--violet)"><div class="n">01 · VERIFY</div><h3>Teacher-Answer gate</h3>
         <p>The annotator can be wrong. An annotation is retained only if the frozen self-teacher, given its privileged information, reproduces the pseudo-answer in all <span class="m">N</span> = 4 of its answers.</p>
         <div class="eqb"><span class="m">g</span>(<span class="m">q</span>, <span class="m">a</span>, <span class="m">p</span>) = ∏<sub><span class="m">n</span></sub> 𝟙[ans(<span class="m">õ<sub>n</sub></span>) = <span class="m">a</span>]</div></div>
-      <div class="idea" style="--ic:var(--cyan)"><div class="n">02 · DISTILL</div><h3>Direction from the pseudo-answer</h3>
+      <div class="idea card" style="--ic:var(--magenta)"><div class="n">02 · DISTILL</div><h3>Direction from the pseudo-answer</h3>
         <p>Each of the student's <span class="m">G</span> = 8 rollouts is encouraged if it matches the pseudo-answer and penalized otherwise. The self-teacher sets only the magnitude of each token, which is updated only when the two agree.</p>
         <div class="eqb"><span class="m">ρ<sub>i,t</sub></span> = <span class="m">s<sub>i</sub></span> [<span class="m">s<sub>i</sub> δ<sub>i,t</sub></span>]<sub>+</sub></div></div>
-      <div class="idea" style="--ic:var(--amber)"><div class="n">03 · ADAPT</div><h3>Online annotator</h3>
+      <div class="idea card" style="--ic:var(--amber-ink)"><div class="n">03 · ADAPT</div><h3>Online annotator</h3>
         <p>The same rollouts reward the annotator with the learnability of its question, so it keeps asking what the current student answers correctly only some of the time.</p>
         <div class="eqb">ℓ = 4 <span class="m">r̄</span> (1 − <span class="m">r̄</span>)</div></div>
     </div>
@@ -212,25 +211,29 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
 
 <section id="example">
   <div class="wrap">
-    <div class="kick" style="--kc:var(--amber)">Inside one training step</div>
-    <h2>Four annotations of one raw video</h2>
-    <p class="text">A real step from training Qwen3-VL-4B: the annotator wrote these four candidates for a video it had never seen labeled. Pick one to follow it through the gate, the student and the reward.</p>
+    <div class="head">
+      <div class="kick">Inside one training step</div>
+      <h2>Four annotations. <span class="g">One raw video.</span></h2>
+      <p class="lead">A real step from training Qwen3-VL-4B: the annotator wrote these four candidates for a video it had never seen labeled. Pick one to follow it through the gate, the student and the reward.</p>
+    </div>
     <div class="strip" id="strip"></div>
     <div class="stripcap"><span>raw video · no labels · the annotator sees 64 frames, the student 32</span><span>Charades</span></div>
     <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="card" id="cand" role="tabpanel"></div>
+    <div class="panel card" id="cand" role="tabpanel"></div>
   </div>
 </section>
 
 <section id="tokens">
   <div class="wrap">
-    <div class="kick" style="--kc:var(--violet)">Token level</div>
-    <h2>Direction from the answer, magnitude from the teacher</h2>
-    <p class="text">Two answers to question #4. The self-teacher, reading <span class="m">p</span>, scores every token by how much likelier it becomes with the evidence. On its own that score would also push up parts of the wrong answer and push down parts of the right one; the joint condition keeps only the tokens that agree with the answer's direction.</p>
-    <div class="toggle" role="group" aria-label="Token view"><button type="button" data-mode="d" aria-pressed="true">Teacher score δ</button><button type="button" data-mode="r" aria-pressed="false">Joint condition ρ</button></div>
+    <div class="head">
+      <div class="kick">Token level</div>
+      <h2>Direction from the answer. <span class="g">Magnitude from the teacher.</span></h2>
+      <p class="lead">Two answers to question #4. The self-teacher, reading <span class="m">p</span>, scores every token by how much likelier it becomes with the evidence. On its own that score would also push up parts of the wrong answer and push down parts of the right one; the joint condition keeps only the tokens that agree with the answer's direction.</p>
+    </div>
+    <div class="center"><div class="toggle" role="group" aria-label="Token view"><button type="button" data-mode="d" aria-pressed="true">Teacher score δ</button><button type="button" data-mode="r" aria-pressed="false">Joint condition ρ</button></div></div>
     <div class="toks">
-      <div class="tokp"><h4><span class="chip pos" style="width:32px;height:32px;font-size:15px" id="l-right"></span>Matches the pseudo-answer<span class="sgn" style="color:var(--pos)"><span class="m">s</span> = +1</span></h4><div class="words" id="w-right"></div><div class="tstat" id="s-right"></div></div>
-      <div class="tokp"><h4><span class="chip neg" style="width:32px;height:32px;font-size:15px" id="l-wrong"></span>Does not match<span class="sgn" style="color:var(--neg)"><span class="m">s</span> = −1</span></h4><div class="words" id="w-wrong"></div><div class="tstat" id="s-wrong"></div></div>
+      <div class="tokp card"><h4><span class="chip pos" style="width:32px;height:32px;font-size:15px" id="l-right"></span>Matches the pseudo-answer<span class="sgn" style="color:var(--pos)"><span class="m">s</span> = +1</span></h4><div class="words" id="w-right"></div><div class="tstat" id="s-right"></div></div>
+      <div class="tokp card"><h4><span class="chip neg" style="width:32px;height:32px;font-size:15px" id="l-wrong"></span>Does not match<span class="sgn" style="color:var(--neg)"><span class="m">s</span> = −1</span></h4><div class="words" id="w-wrong"></div><div class="tstat" id="s-wrong"></div></div>
     </div>
     <div class="legend" id="legend"></div>
     <p class="note">Scores are the initial Qwen3-VL-4B's log-probability of each word with <span class="m">p</span> minus without it (summed over the word's tokens). The non-matching answer is the student's own rollout from training; the matching one is sampled from the initial model.</p>
@@ -239,9 +242,11 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
 
 <section id="bibtex">
   <div class="wrap">
-    <div class="kick">Citation</div>
-    <h2>BibTeX</h2>
-    <div class="bib"><button class="copy" type="button" id="copy">Copy</button><pre id="bibtext">@misc{kim2026mllmannotator,
+    <div class="head">
+      <div class="kick">Citation</div>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="bib card"><button class="copy" type="button" id="copy">Copy</button><pre id="bibtext">@misc{kim2026mllmannotator,
       title={MLLM-as-an-Annotator: Online Video Annotation for On-Policy Self Distillation},
       author={Jiwook Kim and Jinwoo Lee and Byunghyun Jeon and Hyunjung Shim},
       year={2026},
@@ -271,15 +276,15 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
     const c = C[k], [st, sc] = status(c);
     const hits = c.student.filter(g => g === c.a).length, flat = c.ok && (c.rbar === 0 || c.rbar === 1);
     let h = `<div class="qline">${esc(c.q)}</div><div class="opts">${c.options.map((o, i) => `<div class="opt${L[i] === c.a ? ' hl' : ''}"><b>${L[i]}</b><span>${esc(o)}</span></div>`).join('')}</div>`;
-    h += `<div class="plabel"><span class="pill" style="--pc:var(--amber)"><i>a</i> pseudo-answer</span><span style="color:var(--ink)">${c.a}</span></div>`;
+    h += `<div class="plabel"><span class="pill" style="--pc:var(--amber-ink)"><i>a</i> pseudo-answer</span><span>${c.a}</span></div>`;
     h += `<div class="plabel"><span class="pill" style="--pc:var(--violet)"><i>p</i> privileged information</span><span>${esc(c.p)}</span></div>`;
     h += `<div class="steps"><div class="stepb"><h4><span class="who" style="--wc:var(--violet)">Self-teacher</span> reads <span class="m">v</span>, <span class="m">q</span>, <span class="m">p</span> · 4 answers</h4><div class="chips">${c.gate.map(g => chip(g, g === c.a)).join('')}</div>`;
     h += `<div class="res">${c.ok ? '<b style="color:var(--pos)">Retained</b>: every answer reproduces the pseudo-answer.' : '<b style="color:var(--neg)">Rejected</b>: the teacher does not reproduce the pseudo-answer, so the student never sees this question.'}</div></div>`;
     if (c.ok) {
-      h += `<div class="stepb"><h4><span class="who" style="--wc:var(--cyan)">Student</span> sees only <span class="m">v</span>, <span class="m">q</span> · 8 answers</h4><div class="chips">${c.student.map(g => chip(g, g === c.a, flat)).join('')}</div>`;
+      h += `<div class="stepb"><h4><span class="who" style="--wc:var(--magenta)">Student</span> sees only <span class="m">v</span>, <span class="m">q</span> · 8 answers</h4><div class="chips">${c.student.map(g => chip(g, g === c.a, flat)).join('')}</div>`;
       h += `<div class="res"><span class="m">r̄</span> = <b>${hits}/8</b> · ${flat ? (c.rbar === 1 ? 'all answers match, so no rollout gets a direction.' : 'no answer matches, so no rollout gets a direction.') : 'matching answers are encouraged, the others penalized.'}</div></div>`;
     } else {
-      h += `<div class="stepb" style="display:grid;place-items:center;color:var(--mute);text-align:center"><div>Not shown to the student.</div></div>`;
+      h += `<div class="stepb" style="display:grid;place-items:center;color:var(--ink3);text-align:center"><div>Not shown to the student.</div></div>`;
     }
     h += `</div><div class="kv"><span>status <span class="st ${sc}" style="margin:0 0 0 6px">${st}</span></span><span>learnability ℓ = 4<span class="m">r̄</span>(1 − <span class="m">r̄</span>) <b>${c.ok ? c.reward.toFixed(2) : '—'}</b></span><span>annotator advantage <b>${c.adv > 0 ? '+' : c.adv < 0 ? '−' : ''}${Math.abs(c.adv).toFixed(2)}</b></span></div>`;
     card.innerHTML = h;
@@ -293,7 +298,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
   document.getElementById('l-right').textContent = C[D.key].a;
   document.getElementById('l-wrong').textContent = D.wrong_letter;
 
-  const BLUE = '96,165,250', ORANGE = '251,146,60', POS = '52,211,153', NEG = '251,113,133';
+  const PLUS = '75,79,224', MINUS = '240,162,59', POS = '11,143,122', NEG = '217,72,31';
   const panes = [['w-right', 's-right', D.right, true], ['w-wrong', 's-wrong', D.wrong, false]].map(([wid, sid, words, good]) => {
     const box = document.getElementById(wid), spans = words.map(([w, d]) => { const s = el('span', 'wd'); s.textContent = w; s._d = d; if (d != null) s.title = `δ = ${d > 0 ? '+' : ''}${d.toFixed(2)}`; box.append(s, ' '); return s; });
     return {spans, stat: document.getElementById(sid), good};
@@ -305,12 +310,12 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
     panes.forEach(({spans, stat, good}) => {
       spans.forEach(s => {
         const d = s._d;
-        if (d == null) { s.style.background = 'transparent'; s.style.color = 'var(--mute)'; return; }
+        if (d == null) { s.style.background = 'transparent'; s.style.color = 'var(--ink3)'; return; }
         const a = Math.min(Math.abs(d) / 2.5, 1), z = Math.abs(d) < .05;
-        if (m === 'd') { s.style.background = z ? 'transparent' : `rgba(${d > 0 ? BLUE : ORANGE},${(.16 + .55 * a).toFixed(3)})`; s.style.color = 'var(--ink)'; return; }
+        if (m === 'd') { s.style.background = z ? 'transparent' : `rgba(${d > 0 ? PLUS : MINUS},${(.12 + .36 * a).toFixed(3)})`; s.style.color = 'var(--ink)'; return; }
         const keep = !z && (good ? d > 0 : d < 0);
-        s.style.background = keep ? `rgba(${good ? POS : NEG},${(.2 + .55 * a).toFixed(3)})` : (z ? 'transparent' : 'rgba(120,130,160,.1)');
-        s.style.color = keep ? 'var(--ink)' : 'rgba(170,178,200,.6)';
+        s.style.background = keep ? `rgba(${good ? POS : NEG},${(.14 + .34 * a).toFixed(3)})` : (z ? 'transparent' : 'rgba(0,0,0,.04)');
+        s.style.color = keep ? 'var(--ink)' : '#a1a1a6';
       });
       const sh = good ? D.share.right : D.share.wrong;
       stat.innerHTML = m === 'd'
@@ -319,8 +324,8 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);color:var(--mute
                : `<b style="color:var(--neg)">${pct(sh.neg)} of tokens penalized</b> · ${pct(sh.pos)} left alone that the teacher alone would encourage.`;
     });
     legend.innerHTML = m === 'd'
-      ? '<span><i style="background:rgba(96,165,250,.75)"></i>likelier with <span class="m">p</span> (δ &gt; 0)</span><span><i style="background:rgba(251,146,60,.75)"></i>less likely with <span class="m">p</span> (δ &lt; 0)</span>'
-      : '<span><i style="background:rgba(52,211,153,.8)"></i>encouraged</span><span><i style="background:rgba(251,113,133,.8)"></i>penalized</span><span><i style="background:rgba(120,130,160,.35)"></i>no update</span>';
+      ? '<span><i style="background:rgba(75,79,224,.45)"></i>likelier with <span class="m">p</span> (δ &gt; 0)</span><span><i style="background:rgba(240,162,59,.5)"></i>less likely with <span class="m">p</span> (δ &lt; 0)</span>'
+      : '<span><i style="background:rgba(11,143,122,.45)"></i>encouraged</span><span><i style="background:rgba(217,72,31,.42)"></i>penalized</span><span><i style="background:rgba(0,0,0,.08)"></i>no update</span>';
   }
   document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => mode(b.dataset.mode)));
   mode('d');
